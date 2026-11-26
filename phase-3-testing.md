@@ -1,9 +1,9 @@
 # Phase 3: what to test, and what you should see
 
 Phase 3 is the outbound half of the system. A school orders a uniform for a
-named student, the parent pays, the warehouse picks and ships it, and the
-school confirms the parcel arrived. Everything before this phase put stock on
-a shelf. This is how it reaches a child.
+named student, the parent pays, and the warehouse picks and ships it.
+Despatch is the last step: the school confirms nothing. Everything before
+this phase put stock on a shelf. This is how it reaches a child.
 
 This page lists every Phase 3 feature, the steps to try it, and what you
 should see if it is working. Work down the page in order: later tests use
@@ -25,7 +25,7 @@ on every step.
 
 | Role | Used for |
 |---|---|
-| School Staff | Placing orders, paying, confirming delivery |
+| School Staff | Placing orders, paying |
 | Warehouse Staff | Picking, packing, despatch, transfers |
 | Finance Department | Invoices, the costed reports |
 | Program Lead or Operations Manager | The queues and reports across every site |
@@ -261,7 +261,7 @@ picking from it is reading a document that says **Not yet shipped** and
 for a parcel that does not exist yet. That is workable, and it is worth
 knowing it is the trade being made. See F38.
 
-### F41. Despatch, and the school confirming the parcel
+### F41. Despatch, which ends the order
 
 **Who:** Warehouse Staff, then School Staff.
 
@@ -271,14 +271,19 @@ knowing it is the trade being made. See F38.
 | 2. Click **Despatch**. | You are warned that stock leaves the warehouse and it cannot be undone. |
 | 3. Confirm. | A shipment is created. Note its number. |
 | 4. Open the garment in **Inventory**. | **To Pick** has dropped and **Shipped** has risen by the same amount. The stock has left the building. |
-| 5. Open the order. | Status **Shipped**. |
-| 6. Sign in as School Staff and open the same order. | A **Confirm Delivery Received** button, and a box for anything wrong. |
-| 7. Click it. | Status becomes **Received by the school**. |
-| 8. Before step 7, look at the same order as Warehouse Staff. | No button, just **In transit. The order completes when the school confirms it arrived.** A warehouse cannot confirm its own delivery arrived. |
+| 5. Open the order. | Status **Shipped**, and **Delivered. Despatch is the last step, so this order is complete.** |
+| 6. Sign in as School Staff and open the same order. | The same thing. No button and nothing to do: the school confirms nothing. |
+| 7. Open the school's dashboard. | The parcel is listed under **Deliveries Completed**, newest first. |
 
-Shipped and Received are deliberately different facts. Everything sitting in
-the gap between them is a parcel somebody should be chasing. Without the
-distinction, a delivery that never turned up looks exactly like one that did.
+This changed on 25 November 2026. The order used to sit in a Shipped state
+until the school pressed **Confirm Delivery Received**, and only then became
+Received by the school. AsOne asked for that step to go, so leaving the
+warehouse is now the end of the order.
+
+Worth knowing what went with it: nothing in the system can now tell a parcel
+that arrived from one that never turned up. There was an alert for a parcel
+shipped over fourteen days ago and never confirmed, and it has gone too.
+Chasing a lost delivery is a job done off the system.
 
 ### F42. One van, one school, every order that is ready
 
@@ -347,15 +352,31 @@ it, and that is correct for now.
 
 | Step | What you should see |
 |---|---|
-| 1. On **Backorders**, click **Transfer** on a waiting order. | A window headed **Transfer**, naming the order, the school and the warehouse it is at now. |
+| 1. On **Backorders**, click **Transfer** on a waiting order. | A window headed **Transfer**, naming the order, the school and the warehouse it is at now, above a table of what it is short of: Needed, Here, Short. |
 | 2. Open **Transfer to**. | Only warehouses that hold enough of **every** line are offered. A warehouse that could fill half of it is not on the list. |
-| 3. Pick one, type a reason, and click **Transfer the order**. | The order leaves the Backorders screen. |
-| 4. Check **Inventory** at both warehouses. | Nothing moved. Not a single garment. |
-| 5. Sign in as the sending warehouse and look at its queues. | The order is gone from all of them. |
-| 6. Sign in as the receiving warehouse and open **Shipments**. | The order is in its picking backlog. |
+| 3. Pick one. | A new column appears on the table, **At <that warehouse>**, showing what it actually holds of each line. |
+| 4. Pick the other one, if there are two. | The column changes to that warehouse's stock. This is how you tell a site with exactly enough from one with plenty, and the difference matters: the first is emptied by the transfer. |
+| 5. Click **Transfer the order**. | The order leaves the Backorders screen. |
+| 6. Check **Inventory** at both warehouses. | Nothing moved. Not a single garment. |
+| 7. Sign in as the sending warehouse and look at its queues. | The order is gone from all of them, and its bell is one row shorter: the order is no longer waiting on stock there. |
+| 8. Look at that warehouse's **Recent Activity**. | A line saying the order was transferred, naming both sites and who did it. The site that gave an order away keeps the record of having done so. |
+| 9. Sign in as the receiving warehouse. | Its bell reads **"1 transferred order to pick"**, and clicking it opens the picking backlog with the order in it. |
+| 10. Open its **Recent Activity**. | The same transfer line, read from the other end. |
+| 11. Pick the order, then look at the bell again. | The transferred row is gone: it is ordinary despatch work now, counted by the Pending Shipments tile, which has gone up by one at this warehouse and not at the other. |
 
 What moves is responsibility, not stock. The receiving warehouse picks in the
 ordinary way afterwards, and that pick is what finally touches inventory.
+
+There was a **Reason** box on this window until 25 November 2026. It is gone.
+It was not on AsOne's chart, which gives the whole backorder process in three
+lines and asks only for the option to transfer, and nothing ever displayed
+what was typed into it. The reason codes AsOne do ask for, on pages 2, 3 and
+6, are the Inventory Adjustment ones, which are a different feature (F13).
+
+Steps 8 to 11 are also new on 25 November 2026, and they close a real gap.
+Before that the receiving warehouse was told nothing at all: the order simply
+appeared in a list, and the Pending Shipments tile credited the warehouse that
+had handed the goods away rather than the one holding them.
 
 If no warehouse can fill it on the day, the list in step 2 is empty and the
 window says so. That is correct behaviour, not a fault, but it makes a poor
@@ -367,9 +388,17 @@ test: receive stock into the second warehouse first.
 
 | Step | What you should see |
 |---|---|
-| 1. Pick and despatch the transferred order. | A shipment, as usual. |
-| 2. Open the shipment and read where it is going. | Straight to the school. Not back through the school's own warehouse. |
-| 3. Print its packing list. | The sending warehouse is the one that actually holds the stock, not the school's own. |
+| 1. Pick the transferred order, then open **Despatch** at the filling warehouse. | The school is in that warehouse's despatch queue, even though it is not one of its own schools. |
+| 2. Despatch it. | A shipment, as usual. |
+| 3. Open the shipment and read where it is going. | Straight to the school. Not back through the school's own warehouse. |
+| 4. Print its packing list. | The sending warehouse is the one that actually holds the stock, not the school's own. |
+| 5. Look at the school's own warehouse's despatch queue. | The school is **not** listed there. It holds nothing for this order, so a van loaded there would leave empty. |
+
+Step 1 is the part that was broken until 26 November 2026. The despatch
+queue asked which warehouse a school belongs to rather than which warehouse
+picked the order, so a transferred order appeared at the site holding
+nothing and not at the site holding the garments. It could not be sent from
+either screen and sat at Picked. Found on SO-20020.
 | 4. Open the school's record and check its warehouse. | Unchanged. |
 
 A transfer moves one order. It never moves the relationship between a school
@@ -471,8 +500,7 @@ raising it rather than deciding it.
 | **On hold** | Ordered, invoiced, not yet paid. The warehouse cannot see it. |
 | **Released** | Paid for. The warehouse can now act on it. |
 | **Picked** | Pulled off the shelf and reserved. Still in the building. |
-| **Shipped** | It left the warehouse. |
-| **Received by the school** | The school confirmed the parcel arrived. |
+| **Shipped** | It left the warehouse, which is the end of the order. |
 | **Cancelled** | Withdrawn before payment. The record stays. |
 | **Backorder** | A paid order its warehouse cannot fill. Not a record, a situation. |
 | **Transfer** | Handing an order to a warehouse that has the stock. No stock moves. |

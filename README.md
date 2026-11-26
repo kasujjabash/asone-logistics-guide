@@ -2,7 +2,7 @@
 
 How to do each job, step by step.
 
-This is written for the people who use the system to do their work — raising
+This is written for the people who use the system to do their work, raising
 orders, receiving deliveries, checking stock. Nothing in it is technical, and
 you do not need to read it end to end: find your job in the list and follow
 the steps in order.
@@ -12,7 +12,7 @@ colleague describes a screen differently, you are both looking at this.
 
 **Looking for more than the steps?**
 [How the system works](how-the-system-works.md) explains the thinking behind
-the screens — how stock is counted, where prices come from, what a SKU is,
+the screens, how stock is counted, where prices come from, what a SKU is,
 why a shortage and a part delivery are different things. Read it when you
 want to understand the system rather than get a task done.
 
@@ -23,7 +23,7 @@ steps to try and what should happen at each one. It is written for testing,
 not for daily use.
 
 **Where to find the system.** Open **https://logistics.asoneministries.org** in
-your web browser — Chrome, Edge or Safari. There is nothing to install.
+your web browser, Chrome, Edge or Safari. There is nothing to install.
 
 ---
 
@@ -68,7 +68,7 @@ Everything starts from the dark menu on the left of the screen.
 | **Receipts** | Deliveries already recorded. |
 | **Inventory** | How much of each garment each warehouse holds. |
 
-If you are warehouse staff, **Operations** opens and closes — the rest sit
+If you are warehouse staff, **Operations** opens and closes, the rest sit
 beneath it and are always there.
 
 If a menu item is not on your screen, your job does not need it. That is
@@ -87,7 +87,7 @@ This is how you tell a Tailoring Centre what to make and where to send it.
    order was agreed on an earlier day.
 6. Under **Required By**, pick the date the garments are needed in the
    warehouse. Leave it empty if no date has been agreed.
-7. **Notes** is optional. Write anything the centre should know — it prints
+7. **Notes** is optional. Write anything the centre should know, it prints
    on the manifest they receive.
 8. On the right, under **Garments Ordered**, click *Choose a garment…* and
    pick the first garment.
@@ -101,12 +101,12 @@ The order opens on its own page with a number such as **PO-100024**. That is
 the number to write on paperwork and give to the Tailoring Centre.
 
 > **If Create Order is grey and will not click**, something is not finished.
-> The grey bar at the bottom says what — usually a garment with no quantity,
+> The grey bar at the bottom says what, usually a garment with no quantity,
 > or no garment chosen.
 
 ## Importing many orders from a spreadsheet
 
-Use this when orders already exist on paper and there are too many to type —
+Use this when orders already exist on paper and there are too many to type,
 the 2027 orders the Tailoring Centres are already working from.
 
 1. Click **Production Orders** in the menu on the left.
@@ -114,7 +114,7 @@ the 2027 orders the Tailoring Centres are already working from.
    **Create Production Order** button.
 3. Choose **Import production orders…**
 4. Click **Choose File** and pick the spreadsheet.
-5. Click **Step 1 — check file**.
+5. Click **Step 1, check file**.
 6. Read what comes back. It lists every order the file would create, with
    its centre, destination and how many garments. **Nothing has been saved
    at this point.**
@@ -137,7 +137,7 @@ warehouse and date must be the same on all of them.
 > commonest is a SKU the catalogue does not hold, which means the garments
 > have not been imported yet.
 
-**Imported orders show as *Awaiting delivery*.** That is correct — the
+**Imported orders show as *Awaiting delivery*.** That is correct, the
 system works out delivery from receipts, and an imported order has none
 yet. If the garments already arrived before the system went live, record
 those deliveries the ordinary way and the status corrects itself.
@@ -150,25 +150,25 @@ the **paper packing list** the driver brings.
 The screen walks you through four steps, shown along the top: **Select PO**,
 **Packing List**, **Compare**, **Confirm**.
 
-**Step one — say what arrived against what**
+**Step one, say what arrived against what**
 
 1. Click **Receiving** in the menu on the left.
 2. Under **Select Production Order**, choose the order this delivery is
-   against. It reads like *PO-100016 — Rwanyabihuka*.
+   against. It reads like *PO-100016, Rwanyabihuka*.
 3. In **Packing List Number**, type the number on the driver's paper, exactly
    as written.
 4. In **Date Received**, pick the day the goods actually arrived.
 5. In **Carrier / Driver Name**, type who delivered it.
 6. Click **Save & Continue to Compare**.
 
-**Step two — count the garments in**
+**Step two, count the garments in**
 
 You now see a row for each garment on the order.
 
 | Column | What to do with it |
 |---|---|
 | **Ordered** | What was asked for. Nothing to do. |
-| **Received (In)** | Type the number you physically counted. It starts **empty** — the system never guesses what arrived. A box with a dashed edge is one nobody has counted yet. |
+| **Received (In)** | Type the number you physically counted. It starts **empty**, the system never guesses what arrived. A box with a dashed edge is one nobody has counted yet. |
 | **As per packing list** | Leave the tick alone if the paper agrees with your count. Untick it and type the paper's number if they differ. |
 | **Diff** | Worked out for you. |
 | **Status** | Worked out for you. |
@@ -193,7 +193,7 @@ figures, one sentence says what kind of delivery this is:
 | 🔴 **More than declared** | More arrived than the paper declares. Check the count and the paper, and say what was agreed. |
 
 Both red ones mean your count and the driver's paper disagree. Settle it with
-him before he leaves — that is what the **Reconciliation Notes** box on the
+him before he leaves, that is what the **Reconciliation Notes** box on the
 right is for, and anyone opening the receipt later will read what you wrote.
 
 ## When an order arrives in two deliveries
@@ -206,7 +206,7 @@ to watch.
   came in and shows what is still owed.
 - Use the **packing list number from the new paper**. If you type one already
   recorded against that order, the system refuses it and says when the first
-  was recorded — recording the same delivery twice would double the stock.
+  was recorded, recording the same delivery twice would double the stock.
 
 > **A part-delivery is not a shortage.** If 60 arrived and 60 were on the
 > paper, that is a complete delivery of what was sent. The order still shows
@@ -248,7 +248,7 @@ Use this after counting a shelf and finding the system is wrong.
 
 **You do not work out the difference.** The system compares your count with
 what it was holding and records the difference itself. That is the whole
-point — the person on the shelf counts, and nobody does arithmetic that can
+point, the person on the shelf counts, and nobody does arithmetic that can
 go wrong.
 
 You also do not choose a reason. The system picks "count higher" or "count
@@ -263,11 +263,11 @@ Three different things, one form.
 
 1. Click **Inv. Adjustments**, then **New Adjustment**.
 2. Choose the one that happened:
-   - **Damaged** — torn, stained, no longer sellable.
-   - **Pick Up/Loss** — gone, and nobody knows where.
-   - **Return** — a school sent it back and it can be sold again.
+   - **Damaged**, torn, stained, no longer sellable.
+   - **Pick Up/Loss**, gone, and nobody knows where.
+   - **Return**, a school sent it back and it can be sold again.
 3. Choose the **warehouse** and the **item**.
-4. Type **how many**. Never type a minus sign — choosing "Damaged" is what
+4. Type **how many**. Never type a minus sign, choosing "Damaged" is what
    tells the system stock is leaving.
 5. Choose the **reason**, write what happened in **Notes**, and click
    **Post Adjustment**.
@@ -300,7 +300,7 @@ For Finance and the leads.
 One row per reason: how many were posted, how many units, and what they were
 worth.
 
-**A positive total is not a profit.** The figures are signed — damages and
+**A positive total is not a profit.** The figures are signed, damages and
 losses are negative because stock left, returns and upward corrections are
 positive because stock came back. A period where counting found more than
 expected totals positive, and that means the count was wrong, not that money
@@ -316,7 +316,7 @@ for each reason. That is a decision still to be made.
 | Word on screen | What it means |
 |---|---|
 | Adjustment | A correction to a stock figure, with a reason attached |
-| Reason code | Why stock moved — Damaged, Return, count higher, count lower |
+| Reason code | Why stock moved, Damaged, Return, count higher, count lower |
 | Transfer | Stock moved from one warehouse to another |
 | Post | Save it to the record. A posted entry cannot be deleted |
 | **Production Order** | An instruction to one Tailoring Centre to make garments for one warehouse. Numbered PO-100024. |
@@ -336,7 +336,7 @@ for each reason. That is a decision still to be made.
 ## If something goes wrong
 
 A red message means the system refused to save and **nothing was changed**.
-Read it — it says what to do.
+Read it, it says what to do.
 
 | What you see | What to do |
 |---|---|
@@ -348,7 +348,7 @@ Read it — it says what to do.
 | You are sent back to the sign-in screen | Your session timed out. Sign in again; nothing you saved is lost. |
 
 > **Nothing you record is ever deleted.** If you record a wrong figure, do
-> not record it again — tell your supervisor, and a correction is made that
+> not record it again, tell your supervisor, and a correction is made that
 > keeps both the mistake and the fix on record.
 
 **If you are stuck**, write down the production order number, the packing

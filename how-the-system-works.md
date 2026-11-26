@@ -3,7 +3,7 @@
 A guide to the system: what each part does, why it behaves the way it does,
 and the things that catch people out the first time.
 
-Written to be read by anyone who uses the system or needs to understand it —
+Written to be read by anyone who uses the system or needs to understand it,
 warehouse staff, school clerks, Finance, Central Office, or somebody new
 picking it up. You do not need to have seen it before.
 
@@ -59,9 +59,9 @@ The work is delivered in three phases:
 
 | Phase | What it covers |
 |---|---|
-| **1** | Inbound — group orders, production orders, receipts |
+| **1** | Inbound, group orders, production orders, receipts |
 | **2** | Inventory adjustments and warehouse transfers |
-| **3** | Outbound — school orders, picking, shipping |
+| **3** | Outbound, school orders, picking, shipping |
 
 ---
 
@@ -86,7 +86,7 @@ quantity has to ask Finance to post it. The warehouse staff who do the
 counting cannot post the result either. This is recorded as an open question
 with AsOne, because the counting happens at the warehouse and not in Finance.
 
-**Warehouse staff can see past their own site in exactly one place** —
+**Warehouse staff can see past their own site in exactly one place**,
 transferring an order to another warehouse. Nowhere else. That exception
 exists because a transfer is meaningless if the clerk cannot see which
 warehouse is receiving it.
@@ -100,7 +100,7 @@ rather than everything.
 ## 3. Signing in
 
 Everyone signs in with **their own email address and password**. There are no
-shared accounts — every transaction records who did it, and that only works
+shared accounts, every transaction records who did it, and that only works
 if accounts belong to people.
 
 **Getting in for the first time:**
@@ -108,7 +108,7 @@ if accounts belong to people.
 1. An administrator creates the account and sets its role and site.
 2. A password is generated and **shown on screen once**. It is never emailed.
    The administrator passes it to the person directly.
-3. The person gets an email saying the account exists — no password, no code.
+3. The person gets an email saying the account exists, no password, no code.
 4. They sign in with the password they were given. That emails them a code.
 5. They enter the code. It confirms their email address **and** signs them in.
 6. They are then asked to choose a password of their own.
@@ -135,7 +135,7 @@ This is the single most important idea in the system.
 
 **There is no "stock level" field.** Nobody types a quantity in, and nothing
 stores "Namayemba has 250 white shirts". Every movement of stock writes a
-permanent row — a receipt, a pick, a shipment, a correction — and a stock
+permanent row, a receipt, a pick, a shipment, a correction, and a stock
 level is **worked out by adding those rows up** whenever anybody asks.
 
 So a shelf holding 155 shirts might read:
@@ -170,7 +170,7 @@ A unit is in one of three states, and the ledger says which:
 | **Shipped** | Gone to a school |
 
 This is why a single pick writes **two** rows on the same day at the same
-warehouse — one taking units out of Available, one putting the same number
+warehouse, one taking units out of Available, one putting the same number
 into Picked. Without the status those look like a contradiction. With it,
 they read as stock reserved rather than stock gone.
 
@@ -187,7 +187,7 @@ cannot collide.
 | `GO-` | Group order | `GO-100001` |
 | `PO-` | Production order | `PO-100001` |
 | `RC-` | Receipt from a Tailoring Centre | `RC-100001` |
-| `SO-` | School order — **also the invoice number** | `SO-20001` |
+| `SO-` | School order, **also the invoice number** | `SO-20001` |
 | `SH-` | Shipment to a school | `SH-5001` |
 | `WT-` | Warehouse transfer | `WT-5001` |
 | `ADJ-` | Inventory adjustment | `ADJ-9001` |
@@ -209,10 +209,10 @@ deleted.
 
 Three things that sound similar and are not.
 
-**An item** is a kind of clothing — "Checked Shirt", "Grey Shorts". It
+**An item** is a kind of clothing, "Checked Shirt", "Grey Shorts". It
 carries the price list it appears on and the price. It used to carry a
 colour and a class band as well; AsOne dropped both in October 2026, and
-the colour is in the name anyway — "Grey Shorts".
+the colour is in the name anyway, "Grey Shorts".
 
 **A size** is XS, S, M, L, XL or XXL. Socks and neckties are **OS**, one
 size, which fits any kit. Sizes are maintained under **Settings → Sizes**,
@@ -242,18 +242,18 @@ changes**, because it is printed on shelf labels and pick lists.
 |---|---|
 | `PS` | Primary |
 | `HS` | High School |
-| `ALL` | Both lists — socks, neckties |
+| `ALL` | Both lists, socks, neckties |
 
 It is there so that items of the same name on the two lists stay apart:
 `UNI-PS-SWT-XS` and `UNI-HS-SWT-XS` are different sweaters, priced
 separately.
 
 > **Numbers changed in October 2026.** They used to carry a class band and a
-> colour — `UNI-NUR-CHS-XS-CHK`. When AsOne dropped both, items that differed
+> colour, `UNI-NUR-CHS-XS-CHK`. When AsOne dropped both, items that differed
 > only by band became one item, and their stock, orders and receipts were
 > added together under the surviving number. Nothing was lost; the totals are
 > the same. Old numbers on paper printed before then will not match the
-> screen — look the item up by name.
+> screen, look the item up by name.
 
 **There is one SKU per item and size.** Trying to add a second is refused,
 naming the one that already exists. Two rows for the same shirt in the same
@@ -265,7 +265,7 @@ quantity.
 ## 7. Prices
 
 **Price sits on the garment, not the SKU.** Every size of a white shirt costs
-the same. A size premium is not merely unbuilt — it is impossible in the way
+the same. A size premium is not merely unbuilt, it is impossible in the way
 the data is shaped.
 
 **Prices are dated.** A price has a start date, and changing a price does not
@@ -287,7 +287,7 @@ what AsOne will pay the Tailoring Centre for that garment, per unit, on
 
 **It fills itself in.** Leave it blank and the system takes the price in
 force on the order date. You type in it only when the centre agreed
-something else — a negotiated rate for a long run, say. A garment with no
+something else, a negotiated rate for a long run, say. A garment with no
 price on file has nothing to fall back on, so the screen says so and asks
 for one; an order that cannot be costed cannot fund anybody.
 
@@ -299,7 +299,7 @@ That is the whole answer to "what happens to existing orders when the price
 list changes": nothing happens to them, by design. The new price applies to
 orders raised from its start date onwards, the old orders keep their own
 figures, and the costed reports still reconcile against what the centres
-were funded. The group order's own screen says as much under its lines —
+were funded. The group order's own screen says as much under its lines,
 *"Prices were fixed when the order was raised and are not recalculated."*
 
 Quantity × Agreed Price is the line total, and the order total is what the
@@ -309,12 +309,12 @@ Tailoring Centre is paid against.
 
 ## 8. Uniform kits
 
-A kit is a bundle a school orders as one line instead of five — a starter kit
+A kit is a bundle a school orders as one line instead of five, a starter kit
 for a new student.
 
 **No warehouse ever holds a kit.** Ordering one turns it into its component
-SKUs, and from there everything downstream — availability, picking, packing,
-the ledger — deals in SKUs alone.
+SKUs, and from there everything downstream, availability, picking, packing,
+the ledger, deals in SKUs alone.
 
 A kit is defined by the cohort it is cut for: **class band, gender, day or
 boarder, and size**. Those four decide everything else, and the kit number is
@@ -329,7 +329,7 @@ KIT - NUR - B - DAY - XS
  └──────────────────────── always KIT
 ```
 
-Nobody types that number. Unlike a SKU number it is **not frozen** — move a
+Nobody types that number. Unlike a SKU number it is **not frozen**, move a
 kit from Day to Boarder and the number follows, because a kit still numbered
 `-DAY-` would be describing the wrong kit.
 
@@ -338,7 +338,7 @@ refused, and the form says so as soon as the fourth field is set rather than
 after the components have been chosen.
 
 **The components offered are narrowed to the cohort.** A Nursery kit in size
-M offers Nursery garments in size M, plus one-size items like socks — about
+M offers Nursery garments in size M, plus one-size items like socks, about
 fourteen things rather than the whole catalogue. A boarder's kit carries the
 casual and dorm wear a day pupil goes home for, so it holds several more
 items than the day equivalent.
@@ -370,7 +370,7 @@ How it behaves:
 
 - **All or nothing.** If any row is wrong, nothing is imported. You never end
   up half-loaded and guessing where it stopped.
-- **Every error at once**, each with its spreadsheet line number — counting
+- **Every error at once**, each with its spreadsheet line number, counting
   the header as line 1, so it matches what Excel shows.
 - **Safe to run twice.** Re-importing the same file changes nothing.
 - **Check first.** The screen runs a check before it will import, reporting
@@ -382,7 +382,7 @@ refuse.
 
 A kit bill of materials can be imported the same way, one row per component.
 The garments have to be loaded first, because components are matched to SKUs
-that already exist — nothing in the catalogue is created from a kit sheet.
+that already exist, nothing in the catalogue is created from a kit sheet.
 
 ---
 
@@ -394,12 +394,12 @@ that already exist — nothing in the catalogue is created from a kit sheet.
 > Group Order workflow will be revisited after the initial launch."
 >
 > Group Orders is hidden from the menu, from the Create Production Order
-> form and from the order's own screen. Nothing was deleted — the screens,
+> form and from the order's own screen. Nothing was deleted, the screens,
 > the data and the API are intact, and one flag
 > (`src/features/shell/launchScope.ts`) brings all of it back. This section
 > describes how it works, for when it returns.
 
-A group order is **the season's whole requirement, entered once** — the
+A group order is **the season's whole requirement, entered once**, the
 consolidated total across all three Tailoring Centres. It is what funds them
 at the start of the season.
 
@@ -460,7 +460,7 @@ has actually been received against the order, which is what makes it read as
 maintaining a field.
 
 **Cancelling is a status change, never a delete.** The document funds a
-Tailoring Centre, so it has to survive being withdrawn — and an order that
+Tailoring Centre, so it has to survive being withdrawn, and an order that
 has already had a delivery against it cannot be cancelled at all. Goods have
 moved; the paperwork cannot pretend otherwise. Close it instead.
 
@@ -468,7 +468,7 @@ moved; the paperwork cannot pretend otherwise. Close it instead.
 orders return). A withdrawn requirement approves nothing, so it cannot be
 broken down further: it is not offered on the create screen, and an order
 aimed at one is refused. Orders raised *before* it was cancelled are left
-alone — they were valid when made, and the cloth may already be cut.
+alone, they were valid when made, and the cloth may already be cut.
 
 Deciding what to ask a Tailoring Centre to make is a programme decision.
 Warehouse staff can read the queue and receive against it, but cannot raise
@@ -500,7 +500,7 @@ This is the step most worth getting right, and the one that reads oddly
 until you have seen why.
 
 Two different things can be wrong with a delivery, and from the warehouse
-floor they look the same — sixty trousers came off the van:
+floor they look the same, sixty trousers came off the van:
 
 * **The centre has not finished.** They sent 60 of 100 and the rest is still
   being sewn. Nothing is lost; the order simply has 40 to come.
@@ -509,7 +509,7 @@ floor they look the same — sixty trousers came off the van:
 
 The only thing that tells them apart is **what the Tailoring Centre's sheet
 says it put on the van**. That is what the tick is for. Ticked, you are
-saying the sheet and your count agree — so a 60 of 100 delivery is a
+saying the sheet and your count agree, so a 60 of 100 delivery is a
 part-delivery, and the order reads 40 still outstanding. Unticked, you type
 what the sheet claimed, and the gap is reported as a shortage for somebody
 to chase.
@@ -525,7 +525,7 @@ own books independently without either being wrong.
 
 **But the same number twice against one production order is refused.**
 Posting a receipt raises stock, so keying one van in twice puts goods on the
-shelf that never arrived — and because the ledger cannot be edited, undoing
+shelf that never arrived, and because the ledger cannot be edited, undoing
 it means a stock correction somebody has to notice is needed. The refusal
 names the receipt that already holds the number, and spelling it differently
 or in another case will not get past it.
@@ -541,7 +541,7 @@ goods are in when the system does not.
 
 ### Printing the receipt
 
-The receipt is a document that gets signed and filed — the *Finalized Cargo
+The receipt is a document that gets signed and filed, the *Finalized Cargo
 Receipt & Manifest*. It is produced twice over: once at the end of
 recording, and again whenever anybody needs a copy.
 
@@ -553,11 +553,11 @@ sheet the warehouse signs and files.
 
 1. Open the production order the delivery came in against.
 2. Find the delivery in **Receipt History Logs**.
-3. Click the receipt number — `RC-100004`.
+3. Click the receipt number, `RC-100004`.
 4. **Print Receipt**.
 
 What prints is the same document, not a copy made to look like it. On screen
-that page is a plain summary — four facts and a table of what arrived
+that page is a plain summary, four facts and a table of what arrived
 against what the packing list claimed. On paper it is the manifest, and the
 screen's own headings, buttons and breadcrumbs are left off.
 
@@ -587,7 +587,7 @@ A screen answering "every delivery into Namayemba last month" is not built.
 are summed from the ledger every time the screen is opened.
 
 When a physical count disagrees with the system, **Inv. Adjustments** is
-where it is put right. This is a Finance screen — nobody else sees it.
+where it is put right. This is a Finance screen, nobody else sees it.
 
 Posting a correction:
 
@@ -595,7 +595,7 @@ Posting a correction:
 2. Pick the item and the warehouse.
 3. The system shows what it thinks is there. You type the **physical count**.
 4. The difference, the adjustment and the reason code are worked out for you
-   — nobody counting has to do the subtraction or choose a direction.
+  , nobody counting has to do the subtraction or choose a direction.
 5. Add a note saying where it was found, who counted it, which shelf.
 
 Before you post, the screen states plainly what will happen: *"posting this
@@ -604,7 +604,7 @@ Namayemba, immediately and permanently. Available becomes 7, and the change
 is worth UGX 63,000."*
 
 **Once posted it cannot be edited or deleted.** The 50 is not overwritten by
-a 60 — a `+10` correction is added as its own row, and the level becomes 60
+a 60, a `+10` correction is added as its own row, and the level becomes 60
 because the level is the sum of every row. A mistake is fixed by posting the
 opposite entry.
 
@@ -613,14 +613,14 @@ code is recorded, and it is what an auditor reads a year from now.
 
 The other kinds of adjustment are **Return**, **Pick Up/Loss** and
 **Damaged**, each with its own reason code and direction. **Nobody types a
-minus sign** — the reason code decides whether a count adds or removes, so
+minus sign**, the reason code decides whether a count adds or removes, so
 whoever posts gives a quantity and nothing else.
 
 **Warehouse Transfer** sits on the same form but is not an adjustment. It
 writes **two ledger rows**, one out of the source and one into the
 destination, so the two sites always agree and no stock is created in
-between. It is refused if the source does not hold enough — naming the item
-and what it actually has — and refused if the two warehouses are the same.
+between. It is refused if the source does not hold enough, naming the item
+and what it actually has, and refused if the two warehouses are the same.
 
 ---
 
@@ -631,21 +631,21 @@ newest first, with the document that caused it and the person who posted it.
 
 It answers a different question from Adjustments. *"What did Finance change,
 and why"* is the adjustments screen. *"Where did these 640 units go"* is this
-one — and only this one can answer it, because it shows all eight movement
+one, and only this one can answer it, because it shows all eight movement
 types rather than the one kind adjustments covers.
 
 | Column | What it tells you |
 |---|---|
 | **Txn #** | The ledger's own number for this movement |
 | **Movement** | Receipt, Pick, Shipment, Transfer in or out, Adjustment, Return, Damage |
-| **Reason** | Why, for the movements raised *for* a reason. "Adjustment" covers a miscount, a breakage, a loss and a return — this is what tells them apart. A receipt or a pick shows a dash: those happened for a document, not a reason |
+| **Reason** | Why, for the movements raised *for* a reason. "Adjustment" covers a miscount, a breakage, a loss and a return, this is what tells them apart. A receipt or a pick shows a dash: those happened for a document, not a reason |
 | **Stock** | Available, Picked or Shipped |
-| **Qty** | Signed — positive came in, negative went out |
+| **Qty** | Signed, positive came in, negative went out |
 | **Document** | The paper behind it: `RC-`, `SH-`, `ADJ-`, `WT-`, `SO-` |
 | **Posted by** | Who did it |
 
 **Narrow to one SKU in one warehouse and a Balance column appears**, giving
-the level after each movement — so a correction reads `150 → 155` rather than
+the level after each movement, so a correction reads `150 → 155` rather than
 just `+5`. It only shows under that filter, because a running total across
 several items or several sites adds up quantities that were never in the same
 pile.
@@ -658,7 +658,7 @@ API. Stock levels are summed from these rows, so changing one would rewrite
 history and today's figure at the same time.
 
 **Click any row to open it.** Eleven columns still cannot carry everything a
-movement holds — a transfer's source and destination, the exact unit and
+movement holds, a transfer's source and destination, the exact unit and
 total value, the moment it was *written* as against the day it happened, and
 the level after the movement where that is known. Those are in the dialogue.
 
@@ -678,7 +678,7 @@ that moment.
 
 The order starts on **hold**. An invoice is created with prices, carrying the
 same number as the order. When payment is confirmed the order is **released**
-to the warehouse — releasing *is* the payment confirmation; there is no
+to the warehouse, releasing *is* the payment confirmation; there is no
 separate step.
 
 **The warehouse picks**, which moves stock from Available to Picked. A pick
@@ -690,7 +690,7 @@ is in it and who it is for. Shipments go out weekly.
 
 **Picked and Shipped are different physical facts.** Picked means pulled off
 the shelf and still in the building. Shipped means it has left. A parcel that
-left three days ago is shipped but not yet complete — complete means the
+left three days ago is shipped but not yet complete, complete means the
 school has confirmed it arrived.
 
 The school uses the invoice number and the student's name to give the right
@@ -704,7 +704,7 @@ Two documents come off an order, and they are different papers:
 | **Delivery slip** | What travels with the parcel and the school signs for | No |
 
 Both are printed from the order. The invoice fills in the payment where the
-system knows it — releasing an order *is* the payment confirmation, so a
+system knows it, releasing an order *is* the payment confirmation, so a
 released order prints the date and the reference rather than a blank line.
 What stays blank is only what is still to happen: the signature taken when
 the uniform is handed to the student.
@@ -719,7 +719,7 @@ fill. It stops being one the moment stock arrives or the order moves to a
 warehouse that has the stock.
 
 **An order is held whole.** If a warehouse cannot fill every line, nothing
-ships. A school never receives a parcel with half a uniform in it — a child
+ships. A school never receives a parcel with half a uniform in it, a child
 cannot wear a shirt with no shorts, and deliveries are weekly, so
 part-filling would mean a second delivery weeks later for one missing item.
 
@@ -744,13 +744,13 @@ Four things people get wrong about this:
   the shelf that had them, straight to the school.
 - **The school's warehouse does not change.** Their next order still goes to
   their usual one. A transfer moves one order, never the relationship.
-- **The order leaves the sending warehouse's screens**, which is correct — it
+- **The order leaves the sending warehouse's screens**, which is correct, it
   is not their job any more.
 
 A transfer is refused, with the reason on screen, when the receiving
 warehouse cannot fill every line either, when it is already the one filling
 it, when the order has not been paid for, or when it has already been picked
-— stock is reserved, so it must be unpicked first.
+stock is reserved, so it must be unpicked first.
 
 ---
 
@@ -771,7 +771,7 @@ is what a school is quoted from, and it is pure master data.
 **Adjustment costs is signed.** Damages and losses are negative because
 stock left; returns and upward corrections are positive because it came
 back. So the rows sum to the net effect on the value of stock, and a period
-where counting found more than expected totals positive — the count was
+where counting found more than expected totals positive, the count was
 wrong, not the stock. Transfers are deliberately absent: moving stock
 between two warehouses changes its value by nothing.
 
